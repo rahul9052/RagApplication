@@ -1,0 +1,55 @@
+# RAG Application Configuration
+# This file contains default configuration values
+# Environment variables take precedence over these values
+
+application:
+  name: "RAG Backend"
+  version: "1.0.0"
+  debug: false
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  prefix: "/api/v1"
+
+llm:
+  provider: "openai"  # Options: openai, anthropic, google, ollama, azure, bedrock
+  model_name: "gpt-4o"
+  temperature: 0.7
+  max_tokens: 2000
+
+embeddings:
+  provider: "sentence_transformers"  # Options: openai, huggingface, sentence_transformers, bedrock, ollama
+  model: "BAAI/bge-large-en-v1.5"
+  dimension: 1024
+
+vector_db:
+  provider: "chromadb"  # Options: chromadb, faiss, pgvector, pinecone, weaviate, qdrant, milvus, opensearch
+  persist_dir: "./data/chromadb"
+
+chunking:
+  strategy: "recursive"  # Options: recursive, semantic, token
+  chunk_size: 1000
+  chunk_overlap: 200
+
+retrieval:
+  strategy: "similarity"  # Options: similarity, mmr, hybrid
+  top_k: 5
+  enable_reranking: false
+  reranker_model: "cross-encoder"
+
+memory:
+  type: "in_memory"  # Options: in_memory, redis, postgres
+  max_history_length: 10
+
+security:
+  enable_rate_limiting: true
+  rate_limit_per_minute: 60
+
+monitoring:
+  enable_prometheus: false
+  enable_opentelemetry: false
+
+storage:
+  upload_dir: "./uploads"
+  max_file_size_mb: 50
